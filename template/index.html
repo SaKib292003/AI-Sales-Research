@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SalesIntel AI — Sales Research Brief Generator</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <h1 class="brand">Sales<span class="brand-accent">Intel</span> AI</h1>
+      <p class="tagline">Automated sales research briefs with guardrails</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="search-card">
+      <form id="research-form">
+        <label for="company-input">Company name</label>
+        <div class="form-row">
+          <input
+            id="company-input"
+            name="company"
+            type="text"
+            maxlength="100"
+            placeholder="e.g. Acme Corp"
+            autocomplete="off"
+            required
+          />
+          <button id="run-button" type="submit">Research</button>
+        </div>
+        <label class="demo-label">
+          <input id="demo-mode" type="checkbox" />
+          Demo mode (offline, no API calls)
+        </label>
+        <p id="form-error" class="error hidden"></p>
+      </form>
+    </section>
+
+    <section id="status-card" class="card hidden">
+      <div class="status-head">
+        <span id="status-spinner" class="spinner"></span>
+        <h2 id="status-title">Researching</h2>
+        <span id="status-badge" class="badge"></span>
+      </div>
+      <p id="status-sub" class="muted">Running the research agents. This can take up to a minute.</p>
+    </section>
+
+    <section id="result" class="hidden">
+      <div class="result-grid">
+        <section class="card" id="report-card">
+          <h2>Research brief</h2>
+          <div id="report-body" class="report"></div>
+        </section>
+
+        <aside class="card" id="meta-card">
+          <h2>Run details</h2>
+          <dl class="meta-list">
+            <dt>Company</dt><dd id="meta-company">—</dd>
+            <dt>Website</dt><dd id="meta-website">—</dd>
+            <dt>Status</dt><dd><span id="meta-status" class="badge">—</span></dd>
+            <dt>Treg cost</dt><dd id="meta-cost">—</dd>
+            <dt>Treg calls</dt><dd id="meta-calls">—</dd>
+          </dl>
+
+          <h3 class="warnings-title">Warnings</h3>
+          <ul id="warnings-list" class="warnings-list"></ul>
+
+          <h3 class="evidence-title">Evidence collected</h3>
+          <ul id="evidence-list" class="evidence-list"></ul>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Reports are generated from public web data. Contact details are redacted and citations are validated automatically.</p>
+    </div>
+  </footer>
+
+  <script src="/static/script.js"></script>
+</body>
+</html>
